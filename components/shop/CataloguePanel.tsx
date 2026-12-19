@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { CatalogueFilter, useStore } from "@/lib/store";
 import { COLLECTION_LABELS, PRODUCTS, formatPrice } from "@/lib/products";
@@ -128,22 +129,32 @@ export default function CataloguePanel() {
                       transition={{ duration: 0.5, delay: Math.min(i, 8) * 0.04, ease: EASE }}
                       className="flex flex-col"
                     >
-                      <div className="relative aspect-[2/3] rounded-sm overflow-hidden bg-[#2A080C] border border-[#FAF6F0]/10">
+                      <Link
+                        href={`/sarees/${p.id}`}
+                        onClick={closeCatalogue}
+                        className="group relative block aspect-[2/3] rounded-sm overflow-hidden bg-[#2A080C] border border-[#FAF6F0]/10"
+                      >
                         <Image
                           src={p.image}
                           alt={`${p.name} saree, ${p.subtitle}`}
                           fill
                           sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 300px"
-                          className="object-cover object-top"
+                          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                         <span className="absolute top-2 left-2 px-2 py-1 rounded-full bg-[#140306]/70 backdrop-blur-sm font-sans text-[9px] font-semibold tracking-[0.2em] uppercase">
                           {COLLECTION_LABELS[p.collection]}
                         </span>
-                      </div>
+                      </Link>
                       <span className="mt-3 font-sans text-[9.5px] font-semibold tracking-[0.24em] uppercase text-[#D4AF37]">
                         {p.category}
                       </span>
-                      <span className="font-serif text-xl leading-tight">{p.name}</span>
+                      <Link
+                        href={`/sarees/${p.id}`}
+                        onClick={closeCatalogue}
+                        className="font-serif text-xl leading-tight hover:text-[#F5E8BE] transition-colors"
+                      >
+                        {p.name}
+                      </Link>
                       <span className="font-sans text-[11.5px] text-[#FAF6F0]/60 leading-snug mt-0.5">{p.craft}</span>
                       <div className="mt-2 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <span className="font-serif text-lg font-semibold text-[#F5E8BE]">{formatPrice(p.price)}</span>

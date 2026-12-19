@@ -2,24 +2,26 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { useStore } from "@/lib/store";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import { SITE } from "@/lib/site";
 
 const navLinks = [
-  { label: "SAREES", href: "#corridor" },
-  { label: "NEW ARRIVALS", href: "#new-arrivals" },
-  { label: "HERITAGE", href: "#heritage" },
-  { label: "LIVING SILK", href: "#silk-canvas" },
-  { label: "STYLING", href: "#private-styling" },
-  { label: "CONCIERGE", href: "#contact" },
+  { label: "SAREES", href: "/#corridor" },
+  { label: "NEW ARRIVALS", href: "/#new-arrivals" },
+  { label: "HERITAGE", href: "/#heritage" },
+  { label: "LIVING SILK", href: "/#silk-canvas" },
+  { label: "STYLING", href: "/#private-styling" },
+  { label: "CONCIERGE", href: "/#contact" },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// The one navbar for the whole page: clear over the hero, a dark glass bar
-// once you scroll, hidden while scrolling down and back on the way up.
+// The one navbar for the whole site: clear over the home hero, a dark glass bar
+// once you scroll (always, on other pages), hidden while scrolling down and
+// back on the way up.
 export default function SiteNavbar({ show }: { show: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [solid, setSolid] = useState(false);
@@ -27,6 +29,7 @@ export default function SiteNavbar({ show }: { show: boolean }) {
   const { count, openBag, openCatalogue } = useStore();
   const { lenis } = useSmoothScroll();
   const { scrollY } = useScroll();
+  const isHome = usePathname() === "/";
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -57,7 +60,11 @@ export default function SiteNavbar({ show }: { show: boolean }) {
         animate={show ? { opacity: 1, y: hidden && !menuOpen ? "-100%" : 0 } : { opacity: 0, y: -16 }}
         transition={{ duration: hidden ? 0.45 : 0.9, ease: EASE }}
         className={`fixed top-0 inset-x-0 z-[90] h-16 md:h-[clamp(60px,6.2vw,96px)] transition-[background-color,border-color,backdrop-filter] duration-500 border-b ${
-          solid ? "bg-[#140306]/80 backdrop-blur-md border-[#D4AF37]/15" : "bg-transparent border-transparent"
+          !isHome
+            ? "bg-[#140306] border-[#D4AF37]/15"
+            : solid
+              ? "bg-[#140306]/80 backdrop-blur-md border-[#D4AF37]/15"
+              : "bg-transparent border-transparent"
         }`}
       >
         <header className="relative w-full h-full px-4 sm:px-[3.5%] flex items-center justify-between select-none">
@@ -77,7 +84,11 @@ export default function SiteNavbar({ show }: { show: boolean }) {
 
           {/* Seal + links, centred */}
           <div className="flex items-center gap-2.5 md:absolute md:left-1/2 md:-translate-x-1/2 md:gap-[1.6vw] h-full">
-            <a href="#top" className="flex items-center gap-2.5 group focus:outline-none" aria-label="Aarohi, back to top">
+            <a
+              href={isHome ? "#top" : "/"}
+              className="flex items-center gap-2.5 group focus:outline-none"
+              aria-label={isHome ? "Aarohi, back to top" : "Aarohi, home"}
+            >
               <span className="block shrink-0 w-10 h-10 md:w-[clamp(40px,3.8vw,56px)] md:h-[clamp(40px,3.8vw,56px)] rounded-full bg-[#4A0E17] p-2 md:p-[clamp(7px,0.68vw,10px)] shadow-lg border border-[#D4AF37]/40 transition-transform duration-300 group-hover:scale-105">
                 <span className="relative block w-full h-full">
                   <Image src="/brand/aarohi-lotus.png" alt="" fill sizes="56px" className="object-contain" priority />

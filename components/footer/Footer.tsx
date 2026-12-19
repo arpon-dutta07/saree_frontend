@@ -14,11 +14,11 @@ const COLLECTION_LINKS: { label: string; filter: CatalogueFilter }[] = [
 ];
 
 const HOUSE_LINKS = [
-  { label: "Our Heritage", href: "#heritage" },
-  { label: "Living Silk", href: "#silk-canvas" },
-  { label: "Private Styling", href: "#private-styling" },
+  { label: "Our Heritage", href: "/#heritage" },
+  { label: "Living Silk", href: "/#silk-canvas" },
+  { label: "Private Styling", href: "/#private-styling" },
   { label: "Saree Care", href: "/policies#care" },
-  { label: "Concierge", href: "#contact" },
+  { label: "Concierge", href: "/#contact" },
 ];
 
 export default function Footer() {
@@ -155,7 +155,8 @@ export default function Footer() {
             <ul className="space-y-3 font-serif text-[16px] text-[#1E0409]/85">
               {HOUSE_LINKS.map((link) => (
                 <li key={link.label}>
-                  {link.href.startsWith("/") ? (
+                  {/* Home sections stay plain links so the smooth scroll handles them on the home page */}
+                  {!link.href.startsWith("/#") ? (
                     <Link href={link.href} className="hover:text-[#4A0E17] transition-colors">
                       {link.label}
                     </Link>

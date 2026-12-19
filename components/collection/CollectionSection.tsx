@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { EditorialTitleReveal } from "@/components/motion/ScrollReveal";
 import { useMouseParallax } from "@/hooks/useMouseParallax";
@@ -366,16 +367,25 @@ export default function CollectionSection({
                             Incl. taxes
                           </span>
                         </div>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            add(saree.id);
-                          }}
-                          className="card-action inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAF6F0]/15 hover:bg-[#FAF6F0] hover:text-[#1E0409] backdrop-blur-md border border-[#D4AF37]/60 text-[#FAF6F0] text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.18em] uppercase transition-colors shadow-sm cursor-pointer"
-                        >
-                          Add to bag
-                        </button>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              add(saree.id);
+                            }}
+                            className="card-action inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAF6F0]/15 hover:bg-[#FAF6F0] hover:text-[#1E0409] backdrop-blur-md border border-[#D4AF37]/60 text-[#FAF6F0] text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.18em] uppercase transition-colors shadow-sm cursor-pointer"
+                          >
+                            Add to bag
+                          </button>
+                          <Link
+                            href={`/sarees/${saree.id}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="card-action px-2 py-2 text-[#FAF6F0] hover:text-[#F5E8BE] text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.18em] uppercase underline underline-offset-4 decoration-[#D4AF37]/60"
+                          >
+                            Details
+                          </Link>
+                        </div>
                       </div>
                     </motion.div>
 

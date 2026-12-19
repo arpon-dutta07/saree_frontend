@@ -393,13 +393,13 @@ export default function ContactSplitSection() {
               width: clamp(34px, 2.7vw, 42px);
               height: clamp(34px, 2.7vw, 42px);
               border-radius: 50%;
-              background: #FAF6F0;
+              background: #4A0E17;
               border: 1px solid rgba(212, 175, 55, 0.45);
               box-shadow: 0 4px 14px rgba(30, 4, 9, 0.1);
               display: flex;
               align-items: center;
               justify-content: center;
-              padding: 4px;
+              padding: 22%;
               transition: transform 300ms ease, box-shadow 300ms ease;
             }
 
@@ -840,7 +840,7 @@ export default function ContactSplitSection() {
           <div className="va-seal-wrap">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/hero/logo-mark.png"
+              src="/brand/aarohi-lotus.png"
               alt="Aarohi Monogram Seal"
               className="va-seal-img"
             />

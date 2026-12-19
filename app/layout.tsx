@@ -27,14 +27,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Aarohi | Haute Couture Handwoven Sarees",
   description: "Timeless drapes for modern stories. Premium handwoven ethnic sarees and artisanal collections.",
-  icons: {
-    icon: [
-      { url: "/favicon.png", type: "image/png" },
-      { url: "/favicon.ico", sizes: "any" },
-    ],
-    shortcut: "/favicon.ico",
-    apple: "/favicon.png",
-  },
+  // Tab icons come from app/icon.png and app/apple-icon.png; /favicon.ico covers old browsers.
 };
 
 export default function RootLayout({

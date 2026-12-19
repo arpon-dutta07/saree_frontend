@@ -195,10 +195,10 @@ export default function NewArrivalsSection() {
       >
         {/* Brand Monogram Seal */}
         <a href="#" className="flex-shrink-0 group focus:outline-none h-[75%] aspect-square" aria-label="Aarohi Luxury Sarees Home">
-          <div className="w-full h-full rounded-full bg-[#FAF6F0] p-[8%] flex items-center justify-center shadow-md border border-[#D4AF37]/30 transition-transform duration-300 group-hover:scale-105">
+          <div className="w-full h-full rounded-full bg-[#4A0E17] p-[18%] flex items-center justify-center shadow-md border border-[#D4AF37]/30 transition-transform duration-300 group-hover:scale-105">
             <div className="relative w-full h-full">
               <Image
-                src="/hero/logo-mark.png"
+                src="/brand/aarohi-lotus.png"
                 alt="Aarohi Monogram Seal"
                 fill
                 className="object-contain"

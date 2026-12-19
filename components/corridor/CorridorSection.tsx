@@ -139,10 +139,10 @@ export default function CorridorSection() {
           className="flex items-center gap-3 group focus:outline-none"
           aria-label="Aarohi Haute Couture"
         >
-          <div className="w-8 h-8 rounded-full bg-[#FAF6F0] p-1 flex items-center justify-center shadow-sm border border-[#1E0409]/15 group-hover:scale-105 transition-transform duration-300">
+          <div className="w-8 h-8 rounded-full bg-[#4A0E17] p-1.5 flex items-center justify-center shadow-sm border border-[#1E0409]/15 group-hover:scale-105 transition-transform duration-300">
             <div className="relative w-full h-full">
               <Image
-                src="/hero/logo-mark.png"
+                src="/brand/aarohi-lotus.png"
                 alt="Brand Monogram"
                 fill
                 className="object-contain"

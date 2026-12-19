@@ -53,10 +53,10 @@ export default function HeroNavbar() {
             className="flex items-center gap-2 group focus:outline-none h-[75%] max-h-[48px] aspect-square"
             aria-label="Aarohi Haute Couture Home"
           >
-            <div className="w-full h-full rounded-full bg-[#FAF6F0] p-[8%] flex items-center justify-center shadow-lg border border-[#D4AF37]/40 transition-transform duration-300 group-hover:scale-105">
+            <div className="w-full h-full rounded-full bg-[#4A0E17] p-[18%] flex items-center justify-center shadow-lg border border-[#D4AF37]/40 transition-transform duration-300 group-hover:scale-105">
               <div className="relative w-full h-full">
                 <Image
-                  src="/hero/logo-mark.png"
+                  src="/brand/aarohi-lotus.png"
                   alt="Aarohi Monogram Seal"
                   fill
                   className="object-contain"
@@ -183,10 +183,10 @@ export default function HeroNavbar() {
               <div>
                 <div className="flex items-center justify-between pb-6 border-b border-[#FAF6F0]/15">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#FAF6F0] p-1 flex items-center justify-center border border-[#D4AF37]/50">
+                    <div className="w-9 h-9 rounded-full bg-[#4A0E17] p-2 flex items-center justify-center border border-[#D4AF37]/50">
                       <div className="relative w-full h-full">
                         <Image
-                          src="/hero/logo-mark.png"
+                          src="/brand/aarohi-lotus.png"
                           alt="Aarohi Monogram"
                           fill
                           className="object-contain"

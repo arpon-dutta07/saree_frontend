@@ -75,10 +75,10 @@ export default function Footer() {
           {/* Column 1: Brand & Craft Philosophy (lg:col-span-4) */}
           <div className="lg:col-span-4 space-y-6">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-[#FAF6F0] p-1.5 flex items-center justify-center border border-[#D4AF37]/50 shadow-md">
+              <div className="w-12 h-12 rounded-full bg-[#4A0E17] p-2.5 flex items-center justify-center border border-[#D4AF37]/50 shadow-md">
                 <div className="relative w-full h-full">
                   <Image
-                    src="/hero/logo-mark.png"
+                    src="/brand/aarohi-lotus.png"
                     alt="Aarohi Monogram Seal"
                     fill
                     className="object-contain"

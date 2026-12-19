@@ -60,6 +60,12 @@ export default function SilkWeave() {
     const texCanvas = document.createElement("canvas");
     const texCtx = texCanvas.getContext("2d")!;
     const texture = new THREE.CanvasTexture(texCanvas);
+
+    // The woven text uses the site's own fonts. next/font gives them hashed
+    // names, kept in CSS variables on <html>.
+    const rootStyle = getComputedStyle(document.documentElement);
+    const SERIF = rootStyle.getPropertyValue("--font-cormorant").trim() || "Georgia, serif";
+    const SANS = rootStyle.getPropertyValue("--font-inter").trim() || "Arial, sans-serif";
     texture.magFilter = THREE.LinearFilter;
     texture.minFilter = THREE.LinearMipmapLinearFilter;
     texture.generateMipmaps = true;
@@ -223,20 +229,20 @@ export default function SilkWeave() {
       ctx.fillStyle = PALETTE.ink;
 
       // Kicker above title
-      ctx.font = `500 ${Math.round(tw * 0.014)}px "Familjen Grotesk", sans-serif`;
+      ctx.font = `500 ${Math.round(tw * 0.014)}px ${SANS}`;
       ctx.globalAlpha = 0.85;
       ctx.fillText(spaced(KICKER), cx, th * 0.28);
       ctx.globalAlpha = 1;
 
       // Main woven title: Aarohi
-      const fs = Math.round(tw * 0.13);
-      ctx.font = `700 ${fs}px "Familjen Grotesk", sans-serif`;
+      const fs = Math.round(tw * 0.15);
+      ctx.font = `600 ${fs}px ${SERIF}`;
       const lh = fs * 0.9;
       const startY = th * 0.5 - ((LINES.length - 1) * lh) / 2 + fs * 0.32;
       LINES.forEach((line, i) => ctx.fillText(line, cx, startY + i * lh));
 
       // Subline below title
-      ctx.font = `500 ${Math.round(tw * 0.012)}px "Familjen Grotesk", sans-serif`;
+      ctx.font = `500 ${Math.round(tw * 0.012)}px ${SANS}`;
       ctx.globalAlpha = 0.75;
       ctx.fillText(spaced(SUBLINE), cx, th * 0.73);
       ctx.globalAlpha = 1;
@@ -478,14 +484,16 @@ export default function SilkWeave() {
 
     if (typeof document !== "undefined" && document.fonts) {
       Promise.all([
-        document.fonts.load('700 40px "Familjen Grotesk"'),
-        document.fonts.load('500 16px "Familjen Grotesk"'),
+        document.fonts.load(`600 40px ${SERIF}`),
+        document.fonts.load(`500 16px ${SANS}`),
       ])
         .then(() => bake())
         .catch(() => {});
     }
 
     let raf = 0;
+    let onScreen = true;
+    let io: IntersectionObserver | null = null;
 
     if (reduced) {
       for (let i = 0; i < 140; i++) step(1);
@@ -524,13 +532,24 @@ export default function SilkWeave() {
         }
         step(cardMode ? 1.35 : 1);
         render();
-        raf = requestAnimationFrame(loop);
+        raf = onScreen ? requestAnimationFrame(loop) : 0;
       };
       raf = requestAnimationFrame(loop);
+
+      // Stop simulating while the section is off screen; resume when it nears
+      io = new IntersectionObserver(
+        ([entry]) => {
+          onScreen = entry.isIntersecting;
+          if (onScreen && !raf) raf = requestAnimationFrame(loop);
+        },
+        { rootMargin: "200px 0px" }
+      );
+      io.observe(host);
     }
 
     return () => {
       cancelAnimationFrame(raf);
+      io?.disconnect();
       ro.disconnect();
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerenter", onEnter);

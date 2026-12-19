@@ -48,6 +48,13 @@ html {
   .text-balance {
     text-wrap: balance;
   }
+  /* Hide scrollbars on swipe rows (cards on phones, filter chips) */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* ── Lenis Smooth Scroll Configuration ─────────────────────────────────── */
@@ -70,4 +77,32 @@ html.lenis body {
 
 .lenis.lenis-smooth iframe {
   pointer-events: none;
+}
+
+/* ── Collection cards: details on hover (mouse) or on the tapped card (touch) */
+@media (hover: hover) {
+  .collection-card:hover .card-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .collection-card:hover .card-photo {
+    transform: scale(1.08);
+    filter: blur(5px);
+  }
+  .collection-card:hover .card-action {
+    pointer-events: auto;
+  }
+}
+
+@media (hover: none) {
+  .collection-card[data-selected="true"] .card-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .collection-card[data-selected="true"] .card-photo {
+    filter: blur(4px);
+  }
+  .collection-card[data-selected="true"] .card-action {
+    pointer-events: auto;
+  }
 }

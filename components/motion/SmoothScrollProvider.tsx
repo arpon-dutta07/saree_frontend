@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useRef } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -22,7 +22,8 @@ export default function SmoothScrollProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const lenisRef = useRef<Lenis | null>(null);
+  // State (not a ref) so consumers re-render once Lenis exists
+  const [lenis, setLenis] = useState<Lenis | null>(null);
 
   useEffect(() => {
     // Respect user's reduced-motion preference
@@ -42,9 +43,11 @@ export default function SmoothScrollProvider({
       smoothWheel: true,
       wheelMultiplier: 1.0,
       touchMultiplier: 1.4,
+      // In-page links (#new-arrivals, #contact...) glide instead of jumping
+      anchors: true,
     });
 
-    lenisRef.current = lenis;
+    setLenis(lenis);
 
     // Synchronize Lenis scroll position with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
@@ -59,12 +62,12 @@ export default function SmoothScrollProvider({
     return () => {
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
-      lenisRef.current = null;
+      setLenis(null);
     };
   }, []);
 
   return (
-    <SmoothScrollContext.Provider value={{ lenis: lenisRef.current }}>
+    <SmoothScrollContext.Provider value={{ lenis }}>
       {children}
     </SmoothScrollContext.Provider>
   );

@@ -4,8 +4,7 @@ import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import Hero from "@/components/hero/Hero";
 import VideoLoader from "@/components/loader/VideoLoader";
-import NewArrivalsSection from "@/components/new-arrivals/NewArrivalsSection";
-import HeritageSection from "@/components/heritage/HeritageSection";
+import CollectionSection from "@/components/collection/CollectionSection";
 import CorridorSection from "@/components/corridor/CorridorSection";
 import ContactSplitSection from "@/components/contact/ContactSplitSection";
 import ContactSection from "@/components/contact/ContactSection";
@@ -24,9 +23,31 @@ export default function Home() {
       <VideoLoader onComplete={() => setHasCompletedIntro(true)} />
       <Hero startAnimation={hasCompletedIntro} />
       <ZariRibbonSeparator />
-      <NewArrivalsSection />
+      <CollectionSection
+        id="new-arrivals"
+        collection="new-arrivals"
+        theme="light"
+        eyebrow="New Arrivals"
+        title={["Fresh Weaves,", "Timeless Grace"]}
+        body="Contemporary designs with a touch of sacred Indian tradition & regal drape craftsmanship."
+        ctaLabel="Discover our arrivals"
+        background={{ src: "/new-arrivals/bg-cream.webp", alt: "" }}
+        corner={{ src: "/new-arrivals/corner-overlay.webp", alt: "" }}
+        ribbon={{ src: "/new-arrivals/watercolor-ribbon.webp", alt: "" }}
+      />
       <ZariRibbonSeparator />
-      <HeritageSection />
+      <CollectionSection
+        id="heritage"
+        collection="heritage"
+        theme="dark"
+        eyebrow="Heritage Collection"
+        title={["Royal Drapes,", "Eternal Majesty"]}
+        body="Timeless heirloom weaves handcrafted by master artisans across historic Indian corridors."
+        ctaLabel="Explore heritage"
+        background={{ src: "/heritage/bg-maroon.webp", alt: "" }}
+        corner={{ src: "/heritage/corner-overlay.webp", alt: "" }}
+        ribbon={{ src: "/heritage/golden-ribbon.webp", alt: "" }}
+      />
       <ZariRibbonSeparator />
       <CorridorSection />
       <ZariRibbonSeparator />

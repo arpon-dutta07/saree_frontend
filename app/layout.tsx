@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Cinzel, Inter } from "next/font/google";
 import "./globals.css";
 import SmoothScrollProvider from "@/components/motion/SmoothScrollProvider";
+import { StoreProvider } from "@/lib/store";
+import ShopOverlays from "@/components/shop/ShopOverlays";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -51,7 +53,10 @@ export default function RootLayout({
       </head>
       <body className="antialiased min-h-screen bg-[#140306] text-[#FAF6F0]">
         <SmoothScrollProvider>
-          {children}
+          <StoreProvider>
+            {children}
+            <ShopOverlays />
+          </StoreProvider>
         </SmoothScrollProvider>
       </body>
     </html>

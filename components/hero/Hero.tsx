@@ -5,14 +5,12 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import {
   heroContainerVariants,
   heroItemVariants,
-  heroNavbarVariants,
   heroLeftFloralVariants,
   heroRightLanternsVariants,
 } from "@/lib/heroAnimation";
 import { useMouseParallax } from "@/hooks/useMouseParallax";
 
 import HeroBackground from "./HeroBackground";
-import HeroNavbar from "./HeroNavbar";
 import HeroLeftFloral from "./HeroLeftFloral";
 import HeroHeadline from "./HeroHeadline";
 import HeroCTA from "./HeroCTA";
@@ -64,6 +62,7 @@ export default function Hero({ startAnimation = true }: HeroProps) {
         (heroRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
         (parallaxRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
       }}
+      id="top"
       className="relative w-full h-[100svh] min-h-[660px] md:h-auto md:aspect-[16/9] md:max-h-screen overflow-hidden bg-[#140306] select-none mx-auto"
       {...mouseHandlers}
     >
@@ -83,14 +82,6 @@ export default function Hero({ startAnimation = true }: HeroProps) {
         animate={startAnimation ? "visible" : "hidden"}
         style={{ opacity: opacityFade }}
       >
-        {/* 2. Navbar */}
-        <motion.div
-          variants={heroNavbarVariants}
-          className="absolute top-0 left-0 w-full h-16 md:h-[11%] z-50"
-        >
-          <HeroNavbar />
-        </motion.div>
-
         {/* 3. Left floral vine — desktop/tablet */}
         <motion.div
           variants={heroLeftFloralVariants}

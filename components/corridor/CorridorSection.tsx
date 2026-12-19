@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { useStore } from "@/lib/store";
 
 /* ────────────────────────────────────────────────────────────────────────
    3D Saree Corridor Hero Section — "Stories in Drapes"
@@ -72,6 +73,7 @@ function computeCorridorKeyframes() {
 
 export default function CorridorSection() {
   const [isPaused, setIsPaused] = useState(false);
+  const { openCatalogue } = useStore();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -131,29 +133,8 @@ export default function CorridorSection() {
         <div className="absolute inset-0 bg-[#FBF7F0]/15 mix-blend-multiply pointer-events-none" />
       </div>
 
-      {/* 2. Top-Bar: Compact Brand Mark & Translucent Play/Pause Pill */}
-      <header className="absolute top-0 left-0 right-0 h-16 md:h-[10%] px-4 sm:px-[3.5%] flex items-center justify-between z-30 pointer-events-auto">
-        {/* Brand Mark */}
-        <a
-          href="#"
-          className="flex items-center gap-3 group focus:outline-none"
-          aria-label="Aarohi Haute Couture"
-        >
-          <div className="w-8 h-8 rounded-full bg-[#4A0E17] p-1.5 flex items-center justify-center shadow-sm border border-[#1E0409]/15 group-hover:scale-105 transition-transform duration-300">
-            <div className="relative w-full h-full">
-              <Image
-                src="/brand/aarohi-lotus.png"
-                alt="Brand Monogram"
-                fill
-                className="object-contain"
-              />
-            </div>
-          </div>
-          <span className="font-serif tracking-[0.18em] text-[clamp(13px,1vw,15px)] text-[#1E0409] font-medium">
-            Aarohi
-          </span>
-        </a>
-
+      {/* 2. Play/Pause control for the moving rails */}
+      <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-[3.5%] z-30 pointer-events-auto">
         {/* Play/Pause Control Pill */}
         <button
           type="button"
@@ -172,11 +153,11 @@ export default function CorridorSection() {
               <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
             </svg>
           )}
-          <span className="hidden xs:inline font-sans text-[clamp(9.5px,0.78vw,11px)] font-semibold tracking-[0.22em] uppercase">
+          <span className="hidden sm:inline font-sans text-[clamp(9.5px,0.78vw,11px)] font-semibold tracking-[0.22em] uppercase">
             {isPaused ? "Resume" : "Pause"}
           </span>
         </button>
-      </header>
+      </div>
 
       {/* 3. Infinite Left & Right Card Rails with True 2:3 Aspect Ratio */}
       <div
@@ -259,8 +240,9 @@ export default function CorridorSection() {
 
         {/* CTA Button */}
         <div className="mt-8 pointer-events-auto">
-          <a
-            href="#all-sarees"
+          <button
+            type="button"
+            onClick={() => openCatalogue("all")}
             className="group inline-flex items-center gap-4 px-8 py-3.5 rounded-full bg-[#1E0409] text-[#FAF6F0] hover:bg-[#340912] transition-all duration-300 shadow-[0_10px_30px_rgba(30,4,9,0.28)] hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#8B1E3F]/50 ring-1 ring-[#1E0409]/20 cursor-pointer"
           >
             <span className="font-sans text-[clamp(10px,0.82vw,12px)] font-semibold tracking-[0.24em] uppercase">
@@ -275,7 +257,7 @@ export default function CorridorSection() {
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
-          </a>
+          </button>
         </div>
       </motion.div>
     </section>

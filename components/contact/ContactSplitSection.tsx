@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { SITE, mailto } from "@/lib/site";
 
 /* ────────────────────────────────────────────────────────────────────────
    Aarohi Haute Couture — Split-Screen Atelier & Private Styling Section
@@ -18,7 +19,6 @@ export default function ContactSplitSection() {
   const rootRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<number | null>(null);
   const [isInView, setIsInView] = useState(false);
-  const [activeLang, setActiveLang] = useState<"EN" | "IN">("EN");
 
   // Trigger animations when user scrolls into view
   useEffect(() => {
@@ -296,146 +296,6 @@ export default function ContactSplitSection() {
               }
             }
 
-            /* ── Top Navigation Bar ─────────────────────────────────────── */
-            .va-topbar {
-              position: absolute;
-              top: 0;
-              left: 0;
-              right: 0;
-              z-index: 20;
-              height: clamp(82px, 10vh, 105px);
-              display: grid;
-              grid-template-columns: 1fr auto 1fr;
-              align-items: start;
-              pointer-events: none;
-              padding: clamp(20px, 2.8vh, 32px) clamp(22px, 2.5vw, 42px) 0;
-            }
-
-            .va-nav-link {
-              width: fit-content;
-              position: relative;
-              color: #1E0409;
-              font-family: var(--font-inter), 'Inter', sans-serif;
-              font-size: clamp(10px, 0.82vw, 13px);
-              font-weight: 600;
-              line-height: 1;
-              letter-spacing: 0.28em;
-              text-transform: uppercase;
-              pointer-events: auto;
-              transition: color 280ms ease;
-              opacity: 0;
-              transform: translateY(-16px);
-            }
-
-            .va-active .va-nav-link {
-              animation: va-nav-in 850ms cubic-bezier(0.16, 1, 0.3, 1) 400ms forwards;
-            }
-
-            .va-nav-link:hover {
-              color: #8B1E3F;
-            }
-
-            .va-nav-right {
-              justify-self: end;
-            }
-
-            @keyframes va-nav-in {
-              to {
-                opacity: 1;
-                transform: translateY(0);
-              }
-            }
-
-            .va-nav-link::after {
-              content: "";
-              position: absolute;
-              left: 0;
-              bottom: -6px;
-              width: 100%;
-              height: 1.5px;
-              background: #8B1E3F;
-              transform: scaleX(0);
-              transform-origin: right;
-              transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
-            }
-
-            .va-nav-link:hover::after {
-              transform: scaleX(1);
-              transform-origin: left;
-            }
-
-            /* ── Brand Monogram Seal & Title ────────────────────────────── */
-            .va-brand {
-              position: relative;
-              top: -8px;
-              justify-self: center;
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              color: #1E0409;
-              pointer-events: auto;
-              opacity: 0;
-              transform: translateY(-16px);
-            }
-
-            .va-active .va-brand {
-              animation: va-brand-in 900ms cubic-bezier(0.16, 1, 0.3, 1) 550ms forwards;
-            }
-
-            @keyframes va-brand-in {
-              to {
-                opacity: 1;
-                transform: translateY(0);
-              }
-            }
-
-            .va-seal-wrap {
-              width: clamp(34px, 2.7vw, 42px);
-              height: clamp(34px, 2.7vw, 42px);
-              border-radius: 50%;
-              background: #4A0E17;
-              border: 1px solid rgba(212, 175, 55, 0.45);
-              box-shadow: 0 4px 14px rgba(30, 4, 9, 0.1);
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              padding: 22%;
-              transition: transform 300ms ease, box-shadow 300ms ease;
-            }
-
-            .va-brand:hover .va-seal-wrap {
-              transform: scale(1.08);
-              box-shadow: 0 6px 20px rgba(30, 4, 9, 0.16);
-            }
-
-            .va-seal-img {
-              width: 100%;
-              height: 100%;
-              object-fit: contain;
-              display: block;
-            }
-
-            .va-brand-name {
-              font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
-              font-size: clamp(20px, 1.8vw, 26px);
-              font-weight: 600;
-              line-height: 1;
-              letter-spacing: 0.08em;
-              color: #4A0E17;
-              margin-top: 4px;
-            }
-
-            .va-brand-subtitle {
-              font-family: var(--font-inter), 'Inter', sans-serif;
-              margin-top: 3px;
-              font-size: clamp(6px, 0.46vw, 7.5px);
-              font-weight: 600;
-              line-height: 1;
-              letter-spacing: 0.4em;
-              text-transform: uppercase;
-              color: #4A0E17;
-            }
-
             /* ── Large Panel Title (Luxury Royal Cormorant Garamond Serif) ──── */
             .va-title {
               position: absolute;
@@ -642,31 +502,6 @@ export default function ContactSplitSection() {
               }
             }
 
-            .va-bottom-divider {
-              width: 1px;
-              height: 13px;
-              margin: 0 3px;
-              background: rgba(30, 4, 9, 0.25);
-            }
-
-            .va-lang {
-              cursor: pointer;
-              transition: color 200ms ease;
-              color: rgba(30, 4, 9, 0.5);
-              background: none;
-              border: none;
-              padding: 0;
-              font-size: inherit;
-              font-weight: inherit;
-              letter-spacing: inherit;
-            }
-
-            .va-lang:hover,
-            .va-lang-active {
-              color: #8B1E3F;
-              font-weight: 700;
-            }
-
             /* ── Tablet Responsive Rules ────────────────────────────────── */
             @media (max-width: 900px) {
               .va-title {
@@ -674,9 +509,6 @@ export default function ContactSplitSection() {
               }
               .va-card-area {
                 width: clamp(140px, 18vw, 180px);
-              }
-              .va-brand-name {
-                font-size: 22px;
               }
             }
 
@@ -723,34 +555,6 @@ export default function ContactSplitSection() {
                 to {
                   transform: scaleX(1);
                 }
-              }
-
-              .va-topbar {
-                height: 64px;
-                padding: 14px 14px 0;
-              }
-
-              .va-brand {
-                top: -4px;
-              }
-
-              .va-seal-wrap {
-                width: 28px;
-                height: 28px;
-                padding: 3px;
-              }
-
-              .va-brand-name {
-                font-size: 17px;
-              }
-
-              .va-brand-subtitle {
-                margin-top: 2px;
-                font-size: 6px;
-              }
-
-              .va-nav-link {
-                font-size: 9px;
               }
 
               .va-title {
@@ -830,30 +634,6 @@ export default function ContactSplitSection() {
       {/* 3. Center Animated Scale Divider */}
       <div className="va-center-line" aria-hidden="true" />
 
-      {/* 4. Top Navigation Bar */}
-      <header className="va-topbar">
-        <a href="#hero" className="va-nav-link">
-          Atelier
-        </a>
-
-        <a href="#" className="va-brand" aria-label="Aarohi Haute Couture">
-          <div className="va-seal-wrap">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/aarohi-lotus.png"
-              alt="Aarohi Monogram Seal"
-              className="va-seal-img"
-            />
-          </div>
-          <span className="va-brand-name">Aarohi</span>
-          <span className="va-brand-subtitle">HAUTE COUTURE</span>
-        </a>
-
-        <a href="#contact" className="va-nav-link va-nav-right">
-          Concierge
-        </a>
-      </header>
-
       {/* 5. Large Panel Editorial Title */}
       <h2 className="va-title va-title-left">
         Private <span className="va-title-italic">Styling</span>
@@ -861,7 +641,7 @@ export default function ContactSplitSection() {
 
       {/* 6. Center Floating Concierge Card with Green Drape */}
       <a
-        href="mailto:concierge@aarohisarees.com?subject=Atelier%20Styling%20Appointment"
+        href={mailto("Private styling appointment")}
         className="va-card-area"
         aria-label="Book a private styling consultation"
       >
@@ -889,24 +669,9 @@ export default function ContactSplitSection() {
         Flagship: Kolkata · New Delhi
       </a>
 
-      {/* 9. Bottom Right Concierge Contact & Language Controls */}
+      {/* 9. Bottom Right Concierge Phone */}
       <div className="va-bottom-right">
-        <a href="tel:+919876543210">Call Us</a>
-        <span className="va-bottom-divider" aria-hidden="true" />
-        <button
-          type="button"
-          className={`va-lang ${activeLang === "IN" ? "va-lang-active" : ""}`}
-          onClick={() => setActiveLang("IN")}
-        >
-          IN
-        </button>
-        <button
-          type="button"
-          className={`va-lang ${activeLang === "EN" ? "va-lang-active" : ""}`}
-          onClick={() => setActiveLang("EN")}
-        >
-          EN
-        </button>
+        <a href={`tel:${SITE.phone.tel}`}>Call {SITE.phone.display}</a>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import Hero from "@/components/hero/Hero";
+import SiteNavbar from "@/components/nav/SiteNavbar";
 import VideoLoader from "@/components/loader/VideoLoader";
 import CollectionSection from "@/components/collection/CollectionSection";
 import CorridorSection from "@/components/corridor/CorridorSection";
@@ -21,6 +22,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#140306] overflow-x-hidden">
       <VideoLoader onComplete={() => setHasCompletedIntro(true)} />
+      <SiteNavbar show={hasCompletedIntro} />
       <Hero startAnimation={hasCompletedIntro} />
       <ZariRibbonSeparator />
       <CollectionSection

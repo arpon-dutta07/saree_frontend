@@ -4,7 +4,7 @@ export default function HeroCTA() {
   return (
     <div className="w-full h-full flex items-center">
       <a
-        href="#collection"
+        href="#new-arrivals"
         className="group h-full max-h-[52px] w-full rounded-full bg-[#FAF6F0] text-[#140306] hover:bg-white transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_6px_25px_rgba(0,0,0,0.4)] focus:outline-none focus:ring-2 focus:ring-[#ff1838] flex items-center justify-between px-[7%]"
         aria-label="Explore the collection"
       >

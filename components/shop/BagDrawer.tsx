@@ -2,37 +2,15 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useStore } from "@/lib/store";
 import { formatPrice, getProduct } from "@/lib/products";
-import { mailto } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function BagDrawer() {
   const { bag, count, subtotal, setQty, remove, bagOpen, closeBag, openCatalogue } = useStore();
-
-  // Concept store: the order goes to the concierge by email, who confirms
-  // availability and replies with a payment link.
-  const orderLink = () => {
-    const lines = bag.map((l) => {
-      const p = getProduct(l.id)!;
-      return `${l.qty} x ${p.name} (${p.category}): ${formatPrice(p.price * l.qty)}`;
-    });
-    const body = [
-      "Hello Aarohi,",
-      "",
-      "I would like to order:",
-      ...lines,
-      "",
-      `Total: ${formatPrice(subtotal)} (taxes included)`,
-      "",
-      "Name:",
-      "Phone:",
-      "Delivery address and PIN code:",
-    ].join("\n");
-    return mailto("Order request", body);
-  };
 
   return (
     <AnimatePresence>
@@ -155,15 +133,15 @@ export default function BagDrawer() {
                     <span className="font-serif text-2xl font-semibold">{formatPrice(subtotal)}</span>
                   </div>
                   <p className="font-sans text-[12px] text-[#7A6458] leading-relaxed">
-                    Taxes included. Free insured shipping across India. Our concierge confirms each handwoven
-                    piece and replies with a secure payment link.
+                    Taxes included. Free insured shipping across India. Pay by UPI, card or netbanking.
                   </p>
-                  <a
-                    href={orderLink()}
+                  <Link
+                    href="/checkout"
+                    onClick={closeBag}
                     className="block w-full text-center px-6 py-3.5 rounded-full bg-[#4A0E17] text-[#FAF6F0] font-sans text-[11px] font-semibold tracking-[0.24em] uppercase hover:bg-[#2A080C] transition-colors"
                   >
-                    Request this order
-                  </a>
+                    Checkout
+                  </Link>
                   <button
                     type="button"
                     onClick={() => openCatalogue("all")}

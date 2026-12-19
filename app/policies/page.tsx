@@ -49,7 +49,7 @@ const SECTIONS = [
     id: "terms",
     title: "Terms",
     body: [
-      "Prices are in Indian rupees and include taxes. An order is confirmed only when the concierge replies with a payment link and you complete the payment.",
+      "Prices are in Indian rupees and include taxes. An order is confirmed once the payment goes through. Payments are handled by Razorpay, and Aarohi never sees your card or UPI details.",
       "Handwoven sarees vary slightly in colour and weave from the photographs. That is the mark of the hand, not a defect.",
       "Aarohi is a concept saree house made as a design study. The products, prices and contact details on this site are examples.",
     ],

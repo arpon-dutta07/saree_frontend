@@ -15,6 +15,8 @@ export type CatalogueFilter = Collection | "all";
 
 interface StoreValue {
   bag: BagLine[];
+  ready: boolean; // false until the saved bag has been read
+  clear: () => void;
   count: number;
   subtotal: number;
   add: (id: string) => void;
@@ -107,11 +109,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const remove = useCallback((id: string) => setBag((prev) => prev.filter((l) => l.id !== id)), []);
 
+  const clear = useCallback(() => setBag([]), []);
+
   const value = useMemo<StoreValue>(() => {
     const count = bag.reduce((n, l) => n + l.qty, 0);
     const subtotal = bag.reduce((sum, l) => sum + (getProduct(l.id)?.price ?? 0) * l.qty, 0);
     return {
       bag,
+      ready: loaded,
+      clear,
       count,
       subtotal,
       add,
@@ -130,7 +136,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       },
       closeCatalogue: () => setCatalogue((c) => ({ ...c, open: false })),
     };
-  }, [bag, add, setQty, remove, bagOpen, catalogue]);
+  }, [bag, loaded, clear, add, setQty, remove, bagOpen, catalogue]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

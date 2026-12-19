@@ -43,7 +43,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${cinzel.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${cinzel.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Returning visitors skip the intro video (see VideoLoader). Runs before first paint. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("aarohi-intro-seen")&&!/[?&]intro\\b/.test(location.search))document.documentElement.dataset.intro="skip"}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="antialiased min-h-screen bg-[#140306] text-[#FAF6F0]">
         <SmoothScrollProvider>
           {children}

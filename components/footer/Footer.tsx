@@ -20,10 +20,9 @@ export default function Footer() {
       {/* 1. User-Provided Textured Foliage Parchment Backdrop */}
       <div className="absolute inset-0 pointer-events-none z-0">
         <Image
-          src="/footer/footer-bg-parchment.png"
+          src="/corridor/bg-parchment.webp"
           alt="Warm Parchment Wallpaper"
           fill
-          priority
           sizes="100vw"
           className="object-cover object-center"
         />

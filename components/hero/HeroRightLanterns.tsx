@@ -5,7 +5,7 @@ export default function HeroRightLanterns() {
   return (
     <div className="relative w-full h-full pointer-events-none select-none overflow-hidden">
       <Image
-        src="/hero/right-lanterns.png"
+        src="/hero/right-lanterns.webp"
         alt="Traditional hanging brass lamps and floral garland"
         fill
         priority

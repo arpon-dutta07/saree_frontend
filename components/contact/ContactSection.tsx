@@ -41,10 +41,9 @@ export default function ContactSection() {
       {/* 1. Base Royal Crimson Textured Backdrop with subtle parallax */}
       <motion.div style={{ y: bgParallax }} className="absolute inset-0 pointer-events-none z-0">
         <Image
-          src="/contact/contact-bg-crimson.jpg"
+          src="/contact/contact-bg-crimson.webp"
           alt="Royal Crimson Atelier Background"
           fill
-          priority
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -307,7 +306,7 @@ export default function ContactSection() {
             {/* Botanical Lotus Engraved Illustration */}
             <div className="relative w-full h-[270px] sm:h-[310px] mt-auto pointer-events-none flex items-end justify-center">
               <Image
-                src="/contact/lotus-engraving.png"
+                src="/contact/lotus-engraving.webp"
                 alt="Botanical lotus line-art engraving in gold on royal maroon"
                 width={310}
                 height={310}

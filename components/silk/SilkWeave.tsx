@@ -554,7 +554,7 @@ export default function SilkWeave() {
       <div className="sk-bg-floral" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/silk/silk-bg-flowers.png"
+          src="/silk/silk-bg-flowers.webp"
           alt="Golden-hour floral background"
           className="sk-bg-img"
         />

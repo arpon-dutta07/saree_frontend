@@ -1,32 +1,36 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface VideoLoaderProps {
   onComplete: () => void;
 }
 
+// Set once the intro has played; app/layout.tsx reads it before first paint.
+// Add ?intro to the URL to see the intro again.
+const SEEN_KEY = "aarohi-intro-seen";
+// Never hold a visitor on the intro longer than this, even if the video stalls.
+const MAX_INTRO_MS = 12000;
+
 export default function VideoLoader({ onComplete }: VideoLoaderProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const finishedRef = useRef(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
   const [progress, setProgress] = useState(0);
 
-  const handleFinish = () => {
+  const handleFinish = useCallback(() => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    try {
+      localStorage.setItem(SEEN_KEY, "1");
+    } catch {
+      // Private mode: the intro simply plays again next time
+    }
     setIsVisible(false);
     // Notify parent to start hero animations
-    setTimeout(() => {
-      onComplete();
-    }, 600);
-  };
-
-  const toggleSound = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !videoRef.current.muted;
-      setIsMuted(videoRef.current.muted);
-    }
-  };
+    setTimeout(onComplete, 600);
+  }, [onComplete]);
 
   const handleTimeUpdate = () => {
     if (videoRef.current && videoRef.current.duration) {
@@ -36,11 +40,27 @@ export default function VideoLoader({ onComplete }: VideoLoaderProps) {
   };
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {
-        // Fallback for strict browser autoplay policies
-      });
+    // Returning visitor: skip straight to the site
+    if (document.documentElement.dataset.intro === "skip") {
+      finishedRef.current = true;
+      setIsVisible(false);
+      onComplete();
+      return;
     }
+
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Phones get a portrait cut so the Aarohi logo is never cropped
+    const portrait = window.matchMedia("(max-aspect-ratio: 4/5)").matches;
+    video.src = portrait ? "/intro/aarohi-intro-portrait.mp4" : "/intro/aarohi-intro.mp4";
+    // Autoplay blocked (e.g. iOS Low Power Mode): go straight to the site
+    video.play().catch(handleFinish);
+
+    const safety = setTimeout(handleFinish, MAX_INTRO_MS);
+    return () => clearTimeout(safety);
+    // Runs once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -48,20 +68,20 @@ export default function VideoLoader({ onComplete }: VideoLoaderProps) {
       {isVisible && (
         <motion.div
           key="video-loader"
+          data-intro-loader
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.03 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[100] bg-[#140306] flex items-center justify-center overflow-hidden select-none"
         >
-          {/* Main Video Player */}
+          {/* Main Video Player (src is chosen on mount) */}
           <video
             ref={videoRef}
-            src="/0920.mp4"
-            autoPlay
             muted
             playsInline
             preload="auto"
             onEnded={handleFinish}
+            onError={handleFinish}
             onTimeUpdate={handleTimeUpdate}
             className="w-full h-full object-cover"
           />

@@ -11,23 +11,23 @@ import { motion, useScroll, useTransform } from "framer-motion";
    ──────────────────────────────────────────────────────────────────────── */
 
 const LEFT_IMAGES = [
-  { src: "/all saree/Candlelit Elegance in an Indigo Saree.png", alt: "Indigo Saree in Candlelight" },
-  { src: "/all saree/Candlelit Heritage Saree Portrait.png", alt: "Heritage Saree Portrait" },
-  { src: "/all saree/Elegant Pink Saree Courtyard Portrait.png", alt: "Pink Saree Courtyard Portrait" },
-  { src: "/all saree/Emerald Saree in a Heritage Courtyard.png", alt: "Emerald Silk Saree" },
-  { src: "/all saree/Gilded Saree Glow in a Heritage Palace.png", alt: "Gilded Palace Saree" },
-  { src: "/all saree/Golden Courtyard Saree Portrait.png", alt: "Golden Courtyard Drapes" },
-  { src: "/all saree/Golden Saree in Sunlit Courtyard.png", alt: "Sunlit Golden Saree" },
+  { src: "/sarees/royal-indigo.webp", alt: "Indigo Saree in Candlelight" },
+  { src: "/sarees/midnight-zardozi.webp", alt: "Heritage Saree Portrait" },
+  { src: "/sarees/peony-pink.webp", alt: "Pink Saree Courtyard Portrait" },
+  { src: "/sarees/emerald-green.webp", alt: "Emerald Silk Saree" },
+  { src: "/sarees/blush-rose.webp", alt: "Gilded Palace Saree" },
+  { src: "/sarees/sage-garden.webp", alt: "Golden Courtyard Drapes" },
+  { src: "/sarees/marigold-gold.webp", alt: "Sunlit Golden Saree" },
 ];
 
 const RIGHT_IMAGES = [
-  { src: "/all saree/Golden-Hour Lavender Courtyard Portrait.png", alt: "Golden Hour Lavender Saree" },
-  { src: "/all saree/Lavender Sari in a Golden Courtyard.png", alt: "Lavender Silk Saree" },
-  { src: "/all saree/Serene Saree Portrait Among Bougainvillea.png", alt: "Serene Bougainvillea Saree" },
-  { src: "/all saree/Sunlit Blue Saree Courtyard Elegance.png", alt: "Azure Blue Saree Elegance" },
-  { src: "/all saree/Sunlit Saree and Flowers.png", alt: "Sunlit Saree with Floral Details" },
-  { src: "/all saree/Golden Marigold Courtyard Portrait.png", alt: "Marigold Yellow Saree" },
-  { src: "/all saree/Golden Saree in a Sunlit Garden.png", alt: "Garden Saree Portrait" },
+  { src: "/sarees/lavender.webp", alt: "Golden Hour Lavender Saree" },
+  { src: "/sarees/lilac-courtyard.webp", alt: "Lavender Silk Saree" },
+  { src: "/sarees/rani-pink.webp", alt: "Serene Bougainvillea Saree" },
+  { src: "/sarees/azure-blue.webp", alt: "Azure Blue Saree Elegance" },
+  { src: "/sarees/pista-bloom.webp", alt: "Sunlit Saree with Floral Details" },
+  { src: "/sarees/coral-orange.webp", alt: "Marigold Yellow Saree" },
+  { src: "/sarees/sunshine-yellow.webp", alt: "Garden Saree Portrait" },
 ];
 
 // Motion geometry calculations with 28 sampled CSS keyframes
@@ -122,10 +122,9 @@ export default function CorridorSection() {
       {/* 1. Base Textured Offwhite Parchment Background Plate with Leaf Shadows */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
         <Image
-          src="/corridor/bg-parchment.png"
+          src="/corridor/bg-parchment.webp"
           alt="Warm offwhite textured parchment with soft leaf shadows"
           fill
-          priority
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -147,7 +146,6 @@ export default function CorridorSection() {
                 alt="Brand Monogram"
                 fill
                 className="object-contain"
-                priority
               />
             </div>
           </div>
@@ -199,8 +197,6 @@ export default function CorridorSection() {
               fill
               sizes="35cqw"
               className="object-cover object-center"
-              loading={idx < 3 ? "eager" : "lazy"}
-              priority={idx < 2}
             />
           </div>
         ))}
@@ -220,8 +216,6 @@ export default function CorridorSection() {
               fill
               sizes="35cqw"
               className="object-cover object-center"
-              loading={idx < 3 ? "eager" : "lazy"}
-              priority={idx < 2}
             />
           </div>
         ))}

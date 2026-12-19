@@ -22,7 +22,7 @@ const heritageCollection: SareeItem[] = [
     name: "EMERALD GREEN",
     subtitle: "Regal Heritage",
     category: "BANARASI SILK",
-    image: "/heritage/card-emerald.png",
+    image: "/sarees/emerald-green.webp",
     price: "₹68,000",
     craft: "Kadhwa Weave · Pure Silver & Gold Zari",
   },
@@ -31,7 +31,7 @@ const heritageCollection: SareeItem[] = [
     name: "ROYAL INDIGO",
     subtitle: "Midnight Opulence",
     category: "KANCHIPURAM",
-    image: "/heritage/card-indigo.png",
+    image: "/sarees/royal-indigo.webp",
     price: "₹74,500",
     craft: "Korvai Technique · Heavy Silk Brocade",
   },
@@ -40,7 +40,7 @@ const heritageCollection: SareeItem[] = [
     name: "GILDED GOLD",
     subtitle: "Imperial Zari",
     category: "CHANDERI WEAVES",
-    image: "/heritage/card-gilded.png",
+    image: "/sarees/blush-rose.webp",
     price: "₹62,000",
     craft: "Real Zari Thread · Heritage Motifs",
   },
@@ -49,7 +49,7 @@ const heritageCollection: SareeItem[] = [
     name: "AZURE BLUE",
     subtitle: "Palace Serenade",
     category: "ROYAL ZARI EDIT",
-    image: "/heritage/card-azure.png",
+    image: "/sarees/azure-blue.webp",
     price: "₹59,000",
     craft: "Tissue Brocade · Royal Mughal Buttas",
   },
@@ -174,10 +174,9 @@ export default function HeritageSection() {
       {/* 1. Base Textured Maroon Paper Background Plate — counter-drift parallax */}
       <motion.div style={{ x: bgPx, y: bgPy }} className="absolute inset-0 w-full h-full pointer-events-none z-0">
         <Image
-          src="/heritage/bg-maroon.png"
+          src="/heritage/bg-maroon.webp"
           alt="Rich maroon textured parchment backdrop"
           fill
-          priority
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -198,7 +197,6 @@ export default function HeritageSection() {
                 alt="Aarohi Monogram Seal"
                 fill
                 className="object-contain"
-                priority
               />
             </div>
           </div>
@@ -256,7 +254,7 @@ export default function HeritageSection() {
         className="hidden md:block absolute bottom-0 right-0 w-[14vw] max-w-[200px] aspect-square pointer-events-none z-10"
       >
         <Image
-          src="/heritage/corner-overlay.png"
+          src="/heritage/corner-overlay.webp"
           alt="Golden floral corner crest"
           fill
           sizes="15vw"
@@ -279,7 +277,7 @@ export default function HeritageSection() {
               {/* Luminous Golden Ribbon */}
               <div className="absolute -top-2 right-0 lg:-left-[4.2vw] lg:right-auto w-14 lg:w-[5.5vw] max-w-[90px] aspect-[2/3] pointer-events-none z-10 opacity-95 mix-blend-screen">
                 <Image
-                  src="/heritage/golden-ribbon.png"
+                  src="/heritage/golden-ribbon.webp"
                   alt="Golden silk ribbon motif"
                   fill
                   sizes="10vw"

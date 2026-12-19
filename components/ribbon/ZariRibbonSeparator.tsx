@@ -67,7 +67,7 @@ export default function ZariRibbonSeparator({
           {tiles.map((_, i) => (
             <img
               key={`zari-tile-a-${i}`}
-              src="/ribbon/zari-ribbon-strip.png"
+              src="/ribbon/zari-ribbon-strip.webp"
               alt=""
               className="h-full w-auto max-w-none flex-shrink-0 select-none pointer-events-none block"
               style={{
@@ -75,7 +75,7 @@ export default function ZariRibbonSeparator({
                 width: "auto",
                 aspectRatio: "1376 / 448",
               }}
-              loading="eager"
+              loading="lazy"
             />
           ))}
         </div>
@@ -85,7 +85,7 @@ export default function ZariRibbonSeparator({
           {tiles.map((_, i) => (
             <img
               key={`zari-tile-b-${i}`}
-              src="/ribbon/zari-ribbon-strip.png"
+              src="/ribbon/zari-ribbon-strip.webp"
               alt=""
               className="h-full w-auto max-w-none flex-shrink-0 select-none pointer-events-none block"
               style={{
@@ -93,7 +93,7 @@ export default function ZariRibbonSeparator({
                 width: "auto",
                 aspectRatio: "1376 / 448",
               }}
-              loading="eager"
+              loading="lazy"
             />
           ))}
         </div>

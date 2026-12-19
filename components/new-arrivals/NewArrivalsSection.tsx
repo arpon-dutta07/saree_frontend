@@ -23,7 +23,7 @@ const sareeCollection: SareeItem[] = [
     name: "RANI PINK",
     subtitle: "Bold Traditions",
     category: "SILK SAREES",
-    image: "/new-arrivals/card-rani-pink.png",
+    image: "/sarees/rani-pink.webp",
     colorTag: "#D91656",
     price: "₹46,500",
     craft: "Pure Mulberry Silk · 24k Gold Zari",
@@ -33,7 +33,7 @@ const sareeCollection: SareeItem[] = [
     name: "CORAL ORANGE",
     subtitle: "Vibrant Stories",
     category: "COTTON SAREES",
-    image: "/new-arrivals/card-coral-orange.png",
+    image: "/sarees/sunshine-yellow.webp",
     colorTag: "#FA8072",
     price: "₹34,000",
     craft: "Fine Chanderi Cotton · Temple Border",
@@ -43,7 +43,7 @@ const sareeCollection: SareeItem[] = [
     name: "LAVENDER",
     subtitle: "Graceful Appeal",
     category: "LINEN SAREES",
-    image: "/new-arrivals/card-lavender.png",
+    image: "/sarees/lavender.webp",
     colorTag: "#BDB2FF",
     price: "₹38,500",
     craft: "Artisanal French Linen · Floral Resham",
@@ -53,7 +53,7 @@ const sareeCollection: SareeItem[] = [
     name: "SUNSHINE YELLOW",
     subtitle: "Radiant You",
     category: "FESTIVE EDIT",
-    image: "/new-arrivals/card-yellow.png",
+    image: "/sarees/coral-orange.webp",
     colorTag: "#FFD166",
     price: "₹52,000",
     craft: "Tissue Organza Silk · Hand Embroidered",
@@ -179,10 +179,9 @@ export default function NewArrivalsSection() {
       {/* 1. Base Textured Paper Background Plate — counter-drift parallax */}
       <motion.div style={{ x: bgPx, y: bgPy }} className="absolute inset-0 w-full h-full pointer-events-none z-0">
         <Image
-          src="/new-arrivals/bg-cream.png"
+          src="/new-arrivals/bg-cream.webp"
           alt="Warm cream textured parchment backdrop"
           fill
-          priority
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -203,7 +202,6 @@ export default function NewArrivalsSection() {
                 alt="Aarohi Monogram Seal"
                 fill
                 className="object-contain"
-                priority
               />
             </div>
           </div>
@@ -261,7 +259,7 @@ export default function NewArrivalsSection() {
         className="hidden md:block absolute bottom-0 left-0 w-[13vw] max-w-[190px] aspect-square pointer-events-none z-10"
       >
         <Image
-          src="/new-arrivals/corner-overlay.png"
+          src="/new-arrivals/corner-overlay.webp"
           alt="Burgundy botanical corner crest"
           fill
           sizes="15vw"
@@ -284,7 +282,7 @@ export default function NewArrivalsSection() {
               {/* Watercolor Ribbon */}
               <div className="absolute -top-1.5 right-0 lg:-right-[1.5vw] w-14 lg:w-[5.5vw] max-w-[90px] aspect-[2/3] pointer-events-none z-10 opacity-95 mix-blend-multiply">
                 <Image
-                  src="/new-arrivals/watercolor-ribbon.png"
+                  src="/new-arrivals/watercolor-ribbon.webp"
                   alt="Watercolor floral ribbon motif"
                   fill
                   sizes="10vw"

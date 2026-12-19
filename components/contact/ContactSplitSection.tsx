@@ -9,10 +9,10 @@ import Image from "next/image";
    scroll-triggered reveal, and floating concierge booking card.
    ──────────────────────────────────────────────────────────────────────── */
 
-const LEFT_IMAGE = "/all saree/Candlelit Heritage Saree Portrait.png";
-const RIGHT_IMAGE = "/all saree/Golden-Hour Lavender Courtyard Portrait.png";
-const CARD_IMAGE = "/all saree/Emerald Saree in a Heritage Courtyard.png";
-const FALLBACK_IMAGE = "/all saree/Serene Saree Portrait Among Bougainvillea.png";
+const LEFT_IMAGE = "/sarees/midnight-zardozi.webp";
+const RIGHT_IMAGE = "/sarees/lavender.webp";
+const CARD_IMAGE = "/sarees/emerald-green.webp";
+const FALLBACK_IMAGE = "/sarees/rani-pink.webp";
 
 export default function ContactSplitSection() {
   const rootRef = useRef<HTMLElement | null>(null);
@@ -788,10 +788,9 @@ export default function ContactSplitSection() {
       {/* 1. Base Textured Offwhite Backdrop */}
       <div className="va-bg-parchment" aria-hidden="true">
         <Image
-          src="/corridor/bg-parchment.png"
+          src="/corridor/bg-parchment.webp"
           alt=""
           fill
-          priority
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -808,7 +807,7 @@ export default function ContactSplitSection() {
               alt="Portrait of model in black floral zardozi silk saree"
               className="va-panel-image"
               onError={handleImageError}
-              loading="eager"
+              loading="lazy"
             />
           </div>
         </section>
@@ -822,7 +821,7 @@ export default function ContactSplitSection() {
               alt="Portrait of model in lavender floral courtyard saree"
               className="va-panel-image"
               onError={handleImageError}
-              loading="eager"
+              loading="lazy"
             />
           </div>
         </section>
@@ -873,7 +872,7 @@ export default function ContactSplitSection() {
             alt="Aarohi emerald heritage model drape"
             className="va-card-image"
             onError={handleImageError}
-            loading="eager"
+            loading="lazy"
           />
         </div>
 

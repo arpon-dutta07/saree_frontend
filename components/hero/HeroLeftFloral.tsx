@@ -5,7 +5,7 @@ export default function HeroLeftFloral() {
   return (
     <div className="relative w-full h-full pointer-events-none select-none overflow-hidden">
       <Image
-        src="/hero/left-floral.png"
+        src="/hero/left-floral.webp"
         alt="Traditional floral border motif"
         fill
         priority

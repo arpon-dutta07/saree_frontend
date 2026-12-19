@@ -8,7 +8,7 @@ export default function HeroBackground() {
       style={{ top: "0%", left: "0%", width: "100%", height: "100%", zIndex: 0 }}
     >
       <Image
-        src="/hero/background.png"
+        src="/hero/background.webp"
         alt="Luxury saree textured backdrop"
         fill
         priority

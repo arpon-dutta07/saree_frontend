@@ -4,6 +4,7 @@ import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { EditorialTitleReveal, LUXURY_EASE } from "@/components/motion/ScrollReveal";
+import { SITE, mailto } from "@/lib/site";
 
 export default function ContactSection() {
   const [formState, setFormState] = useState({
@@ -12,7 +13,6 @@ export default function ContactSection() {
     subject: "",
     message: "",
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -22,14 +22,15 @@ export default function ContactSection() {
   });
   const bgParallax = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
 
+  // No backend: the message opens in the visitor's email app, addressed to
+  // the concierge, so nothing is silently lost.
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-      setFormState({ name: "", email: "", subject: "", message: "" });
-    }, 850);
+    const { name, email, subject, message } = formState;
+    const body = `${message}\n\n${name}\n${email}`;
+    window.location.href = mailto(subject.trim() || `Message from ${name}`, body);
+    setSubmitted(true);
+    setFormState({ name: "", email: "", subject: "", message: "" });
   };
 
   return (
@@ -95,10 +96,10 @@ export default function ContactSection() {
                     Email Us
                   </span>
                   <a
-                    href="mailto:concierge@aarohisarees.com"
-                    className="block font-serif text-[17px] font-semibold text-[#1E0409] hover:text-[#4A0E17] transition-colors"
+                    href={`mailto:${SITE.email}`}
+                    className="block font-serif text-[17px] font-semibold text-[#1E0409] hover:text-[#4A0E17] transition-colors break-all"
                   >
-                    concierge@aarohisarees.com
+                    {SITE.email}
                   </a>
                   <p className="font-sans text-[13px] text-[#7A6458] leading-relaxed">
                     We&apos;d love to hear from you.
@@ -118,12 +119,14 @@ export default function ContactSection() {
                   <span className="block font-sans text-[11px] font-semibold tracking-[0.24em] text-[#8C6D58] uppercase">
                     Visit Our Atelier
                   </span>
-                  <p className="font-serif text-[16px] font-semibold text-[#1E0409]">
-                    Park Street Heritage Court
-                  </p>
-                  <p className="font-sans text-[13px] text-[#7A6458] leading-relaxed">
-                    Kolkata, West Bengal 700016
-                  </p>
+                  {SITE.studios.map((studio) => (
+                    <div key={studio.city} className="pb-1">
+                      <p className="font-serif text-[16px] font-semibold text-[#1E0409]">{studio.name}</p>
+                      <p className="font-sans text-[13px] text-[#7A6458] leading-relaxed">
+                        {studio.address} · {studio.note}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -139,14 +142,12 @@ export default function ContactSection() {
                     Styling Appointment
                   </span>
                   <a
-                    href="tel:+919830012345"
+                    href={`tel:${SITE.phone.tel}`}
                     className="block font-serif text-[17px] font-semibold text-[#1E0409] hover:text-[#4A0E17] transition-colors"
                   >
-                    +91 (033) 2249 8890
+                    {SITE.phone.display}
                   </a>
-                  <p className="font-sans text-[13px] text-[#7A6458] leading-relaxed">
-                    Mon - Sat · 10:30 AM to 8:00 PM IST
-                  </p>
+                  <p className="font-sans text-[13px] text-[#7A6458] leading-relaxed">{SITE.hours}</p>
                 </div>
               </div>
             </div>
@@ -155,11 +156,12 @@ export default function ContactSection() {
             <div className="pt-6 border-t border-[#E5DACB] space-y-4">
               <div className="flex items-center justify-between text-xs text-[#8C6D58] font-sans">
                 <span className="tracking-wider uppercase font-semibold">Artisanal Response:</span>
-                <span className="text-[#4A0E17] font-medium">Within 2 Hours</span>
+                <span className="text-[#4A0E17] font-medium">Within a working day</span>
               </div>
+              {SITE.instagram && (
               <div>
                 <a
-                  href="https://instagram.com"
+                  href={SITE.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 font-sans text-[11px] font-semibold tracking-[0.24em] text-[#8C6D58] hover:text-[#4A0E17] uppercase transition-colors"
@@ -167,9 +169,10 @@ export default function ContactSection() {
                   <span className="w-5 h-5 rounded-full border border-[#D5C7B8] flex items-center justify-center text-[10px] text-[#4A0E17]">
                     »
                   </span>
-                  <span>Follow Us @aarohisarees</span>
+                  <span>Follow us on Instagram</span>
                 </a>
               </div>
+              )}
             </div>
           </motion.div>
 
@@ -195,9 +198,11 @@ export default function ContactSection() {
                     Thank You
                   </h4>
                   <p className="font-sans text-sm text-[#7A6458] max-w-xs mx-auto leading-relaxed">
-                    Your message has been conveyed to our senior atelier concierge. We will respond promptly.
+                    Your email app should have opened with your message to {SITE.email}. Send it from there and
+                    our concierge will reply within a working day.
                   </p>
                   <button
+                    type="button"
                     onClick={() => setSubmitted(false)}
                     className="inline-block mt-4 text-xs font-sans font-semibold tracking-[0.2em] text-[#4A0E17] uppercase border-b border-[#4A0E17] pb-1 hover:text-[#2A080C] transition-colors"
                   >
@@ -269,10 +274,9 @@ export default function ContactSection() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      disabled={isSubmitting}
                       className="w-full py-4 bg-[#4A0E17] text-[#FAF6F0] font-sans text-[11px] font-semibold tracking-[0.28em] uppercase shadow-md hover:bg-[#2A080C] hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-75 group rounded-none border border-[#D4AF37]/30"
                     >
-                      <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
+                      <span>Send Message</span>
                       <span className="transform transition-transform duration-300 group-hover:translate-x-1">→</span>
                     </button>
                   </div>

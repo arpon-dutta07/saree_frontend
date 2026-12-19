@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { useStore } from "@/lib/store";
+import { getProduct } from "@/lib/products";
 
 /* ────────────────────────────────────────────────────────────────────────
    Silk — a REAL cloth/fabric simulation hero.
@@ -13,21 +15,82 @@ const KICKER = "HERITAGE ATELIER · ROYAL DRAPES";
 const LINES = ["Aarohi"];
 const SUBLINE = "A LIVING SURFACE THAT ANSWERS THE TOUCH";
 
-// Royal Maroon & Gold/Ivory palette tailored to the website's luxury aesthetic
-const PALETTE = {
-  top: "#140306", // deepest wine maroon
-  mid: "#2A0810", // rich imperial maroon
-  low: "#4A101D", // royal burgundy maroon
-  hot: "#7A1B30", // vibrant crimson highlight
-  ink: "#FAF6F0", // signature offwhite cream type
-  sheen: [1.0, 0.88, 0.78] as const, // warm champagne-gold silk sheen
-  rim: [0.72, 0.18, 0.28] as const, // crimson silk fresnel rim
-  clear: 0x000000, // transparent canvas to reveal floral backdrop
+interface SilkPalette {
+  top: string; // darkest corner of the cloth
+  mid: string;
+  low: string;
+  hot: string; // brightest bloom
+  ink: string; // woven type
+  sheen: [number, number, number]; // highlight colour (shader)
+  rim: [number, number, number]; // edge glow colour (shader)
+}
+
+// "See it in silk": the house maroon plus the shades of real sarees in the
+// collection. Picking one re-dyes the cloth.
+const SHADES: { id: string; label: string; productId?: string; swatch: string; palette: SilkPalette }[] = [
+  {
+    id: "maroon",
+    label: "Aarohi Maroon",
+    swatch: "#7A1B30",
+    palette: {
+      top: "#140306", mid: "#2A0810", low: "#4A101D", hot: "#7A1B30", ink: "#FAF6F0",
+      sheen: [1.0, 0.88, 0.78], rim: [0.72, 0.18, 0.28],
+    },
+  },
+  {
+    id: "emerald",
+    label: "Emerald Green",
+    productId: "emerald-green",
+    swatch: "#0F5B3A",
+    palette: {
+      top: "#020F08", mid: "#052216", low: "#0B3F27", hot: "#167045", ink: "#FAF6F0",
+      sheen: [1.0, 0.92, 0.72], rim: [0.18, 0.6, 0.38],
+    },
+  },
+  {
+    id: "indigo",
+    label: "Royal Indigo",
+    productId: "royal-indigo",
+    swatch: "#1B2A5C",
+    palette: {
+      top: "#04081A", mid: "#0A1433", low: "#152657", hot: "#27408A", ink: "#FAF6F0",
+      sheen: [0.95, 0.9, 1.0], rim: [0.3, 0.42, 0.88],
+    },
+  },
+  {
+    id: "rani",
+    label: "Rani Pink",
+    productId: "rani-pink",
+    swatch: "#D91656",
+    palette: {
+      top: "#17020D", mid: "#36051F", low: "#690E3B", hot: "#B0185C", ink: "#FAF6F0",
+      sheen: [1.0, 0.86, 0.9], rim: [0.92, 0.24, 0.5],
+    },
+  },
+  {
+    id: "midnight",
+    label: "Midnight Zardozi",
+    productId: "midnight-zardozi",
+    swatch: "#231A1E",
+    palette: {
+      top: "#040203", mid: "#100A0C", low: "#1F1418", hot: "#3A2A2F", ink: "#F5E8BE",
+      sheen: [1.0, 0.86, 0.6], rim: [0.62, 0.5, 0.3],
+    },
+  },
+];
+
+const withAlpha = (hex: string, a: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 };
 
 export default function SilkWeave() {
   const hostRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
+  const [shadeIndex, setShadeIndex] = useState(0);
+  const paletteRef = useRef<SilkPalette>(SHADES[0].palette);
+  const recolorRef = useRef<(() => void) | null>(null);
+  const { openCatalogue } = useStore();
 
   useEffect(() => {
     setMounted(true);
@@ -77,8 +140,8 @@ export default function SilkWeave() {
       uniforms: {
         map: { value: texture },
         uLight: { value: new THREE.Vector3(-0.42, 0.72, 0.58).normalize() },
-        uSheen: { value: new THREE.Vector3(...PALETTE.sheen) },
-        uRim: { value: new THREE.Vector3(...PALETTE.rim) },
+        uSheen: { value: new THREE.Vector3(...paletteRef.current.sheen) },
+        uRim: { value: new THREE.Vector3(...paletteRef.current.rim) },
       },
       vertexShader: /* glsl */ `
         varying vec2 vUv;
@@ -187,13 +250,14 @@ export default function SilkWeave() {
       texCanvas.width = tw;
       texCanvas.height = th;
       const ctx = texCtx;
+      const pal = paletteRef.current;
 
-      // Base royal maroon gradient (diagonal, top-left → bottom-right)
+      // Base gradient (diagonal, top-left → bottom-right)
       const g = ctx.createLinearGradient(0, 0, tw * 0.9, th);
-      g.addColorStop(0, PALETTE.top);
-      g.addColorStop(0.38, PALETTE.mid);
-      g.addColorStop(0.70, PALETTE.low);
-      g.addColorStop(1, PALETTE.hot);
+      g.addColorStop(0, pal.top);
+      g.addColorStop(0.38, pal.mid);
+      g.addColorStop(0.70, pal.low);
+      g.addColorStop(1, pal.hot);
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, tw, th);
 
@@ -206,8 +270,8 @@ export default function SilkWeave() {
         ctx.fillRect(0, 0, tw, th);
       };
       ctx.globalCompositeOperation = "lighter";
-      bloom(tw * 0.78, th * 0.82, tw * 0.6, "rgba(122,27,48,0.5)"); // rich crimson
-      bloom(tw * 0.16, th * 0.12, tw * 0.5, "rgba(74,16,29,0.55)"); // deep burgundy
+      bloom(tw * 0.78, th * 0.82, tw * 0.6, withAlpha(pal.hot, 0.5)); // bright corner
+      bloom(tw * 0.16, th * 0.12, tw * 0.5, withAlpha(pal.low, 0.55)); // deep corner
       bloom(tw * 0.5, th * 0.52, tw * 0.42, "rgba(212,175,55,0.18)"); // subtle gold dust
       ctx.globalCompositeOperation = "source-over";
 
@@ -226,7 +290,7 @@ export default function SilkWeave() {
       // Headline woven into the silk: "Aarohi"
       const cx = tw * 0.5;
       ctx.textAlign = "center";
-      ctx.fillStyle = PALETTE.ink;
+      ctx.fillStyle = pal.ink;
 
       // Kicker above title
       ctx.font = `500 ${Math.round(tw * 0.014)}px ${SANS}`;
@@ -244,7 +308,7 @@ export default function SilkWeave() {
       // Subline below title
       ctx.font = `500 ${Math.round(tw * 0.012)}px ${SANS}`;
       ctx.globalAlpha = 0.75;
-      ctx.fillText(spaced(SUBLINE), cx, th * 0.73);
+      ctx.fillText(spaced(SUBLINE), cx, th * 0.68);
       ctx.globalAlpha = 1;
 
       texture.needsUpdate = true;
@@ -477,6 +541,15 @@ export default function SilkWeave() {
       ptr.grab = false;
     };
 
+    // Re-dye the cloth (the swatches call this)
+    recolorRef.current = () => {
+      const pal = paletteRef.current;
+      material.uniforms.uSheen.value.set(...pal.sheen);
+      material.uniforms.uRim.value.set(...pal.rim);
+      bake();
+      if (reduced) render();
+    };
+
     // ── run ────────────────────────────────────────────────────────────────
     resize();
     const ro = new ResizeObserver(() => resize());
@@ -548,6 +621,7 @@ export default function SilkWeave() {
     }
 
     return () => {
+      recolorRef.current = null;
       cancelAnimationFrame(raf);
       io?.disconnect();
       ro.disconnect();
@@ -564,6 +638,13 @@ export default function SilkWeave() {
         host.removeChild(renderer.domElement);
     };
   }, [mounted]);
+
+  const pick = (i: number) => {
+    setShadeIndex(i);
+    paletteRef.current = SHADES[i].palette;
+    recolorRef.current?.();
+  };
+  const activeProduct = SHADES[shadeIndex].productId ? getProduct(SHADES[shadeIndex].productId!) : undefined;
 
   return (
     <div id="silk-canvas" className="sk-root">
@@ -593,6 +674,31 @@ export default function SilkWeave() {
         <span className="sk-mark">Aarohi</span>
         <span className="sk-meta">Pure Silk · Handwoven</span>
       </header>
+      {/* 5. See it in silk: re-dye the cloth in a saree's shade */}
+      <div className="sk-swatches" role="group" aria-label="See the silk in another shade">
+        <span className="sk-swatch-label">See it in</span>
+        <div className="sk-swatch-row">
+          {SHADES.map((shade, i) => (
+            <button
+              key={shade.id}
+              type="button"
+              className="sk-swatch"
+              aria-label={shade.label}
+              aria-pressed={i === shadeIndex}
+              title={shade.label}
+              style={{ background: shade.swatch }}
+              onClick={() => pick(i)}
+            />
+          ))}
+        </div>
+        <span className="sk-swatch-name">{SHADES[shadeIndex].label}</span>
+        {activeProduct && (
+          <button type="button" className="sk-swatch-shop" onClick={() => openCatalogue(activeProduct.collection)}>
+            Shop it →
+          </button>
+        )}
+      </div>
+
       <footer className="sk-chrome sk-bottom">
         <span className="sk-hint">Touch across the silk to ripple</span>
         <span className="sk-meta">Heritage Edit / 03</span>
@@ -706,11 +812,69 @@ const css = `
     opacity: .6;
   }
 
+  /* See it in silk */
+  .sk-swatches {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(3rem, 7vh, 4.4rem);
+    transform: translateX(-50%);
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(20, 3, 6, 0.55);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #FAF6F0;
+    white-space: nowrap;
+    cursor: default;
+  }
+  .sk-swatch-label, .sk-swatch-shop {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+  .sk-swatch-label { opacity: .7; }
+  .sk-swatch-row { display: flex; gap: 8px; }
+  .sk-swatch {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(250, 246, 240, 0.45);
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+    cursor: pointer;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .sk-swatch:hover { transform: scale(1.12); }
+  .sk-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px #140306, 0 0 0 3.5px #D4AF37; }
+  .sk-swatch:focus-visible { outline: 2px solid #D4AF37; outline-offset: 3px; }
+  .sk-swatch-name {
+    font-family: var(--font-cormorant), serif;
+    font-style: italic;
+    font-size: 17px;
+    min-width: 9.5em;
+  }
+  .sk-swatch-shop {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #F3E5AB;
+    cursor: pointer;
+  }
+  .sk-swatch-shop:hover { color: #FAF6F0; }
+
   @media (max-width: 680px) {
     .sk-chrome { padding: 0 1rem; }
     .sk-hint { font-size: 9px; letter-spacing: 0.14em; }
     .sk-hint::before { width: 14px; margin-right: 6px; }
     .sk-meta { font-size: 9px; letter-spacing: 0.14em; }
     .sk-mark { font-size: 16px; }
+    .sk-swatches { flex-wrap: wrap; justify-content: center; row-gap: 6px; gap: 10px; padding: 8px 14px; border-radius: 22px; bottom: 3.4rem; width: max-content; max-width: calc(100% - 2rem); }
+    .sk-swatch-label { display: none; }
+    .sk-swatch-name { font-size: 15px; min-width: 0; }
   }
 `;

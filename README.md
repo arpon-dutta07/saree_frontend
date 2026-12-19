@@ -1,41 +1,34 @@
-# CG Sarees - Luxury Indian Ethnic Wear
+# Aarohi: luxury saree storefront (concept)
 
-Front-end build featuring layered interactive hero section with framer-motion orchestration.
+A one-page storefront for an imagined handwoven-saree label, built to show
+what a premium Indian fashion site can feel like on the web.
 
-## Tech Stack
-- Next.js 14 (App Router)
-- TypeScript
-- Tailwind CSS
-- Framer Motion
+> **Concept project.** Aarohi is not a real brand. Products, prices, addresses
+> and phone numbers are placeholders.
 
-## Layer Stacking Architecture
-- Background (z: 0)
-- Lanterns & Floral Vine (z: 20)
-- Seated Red Model (z: 24)
-- Standing Black Model (z: 26)
-- Headline & CTA (z: 30)
-- Foreground Floral Uruli (z: 40)
-- Navbar & Monogram (z: 50)
+## Stack
 
-## Animation Orchestration
-Staggered entry timeline using framer-motion with custom cubic-bezier easing.
+- Next.js 14 (App Router), TypeScript, Tailwind CSS
+- Framer Motion for entrances and parallax, Lenis for smooth scrolling
+- Three.js for the "Living Silk" cloth simulation
 
-## Asset Processing
-Alpha-channel transparency keying and soft boundary feathering to eliminate crop seams.
+## Run it
 
-## Responsive Scaling
-16:9 container aspect ratio with percentage coordinates across all viewport widths.
-
-## Local Development
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-## Bounding Box Reference
-Exact measured percentage coordinates for desktop and high-DPI displays.
+The intro video plays once per browser. Add `?intro` to the URL to see it again.
 
-## Verification & Visual QA
-Validated against reference screenshot at 1440x810 and 1440x900 viewports.
+## Project layout
 
-*Maintained by Arpon Dutta.*
+```
+app/                  layout and home page
+components/           one folder per section (hero, corridor, silk, contact, footer...)
+lib/                  animation presets
+public/sarees/        product photos (WebP)
+public/intro/         intro video, landscape and portrait cuts
+scripts/              make-transparent.js: key a dark background out of a cutout
+```

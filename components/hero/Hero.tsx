@@ -95,7 +95,7 @@ export default function Hero({ startAnimation = true }: HeroProps) {
         <motion.div
           variants={heroItemVariants}
           style={{ y: yHeadline, x: headlineParallaxX, translateY: headlineParallaxY }}
-          className="absolute top-[16%] sm:top-[18%] md:top-[21%] left-5 sm:left-8 md:left-[13.5%] w-[calc(100%-40px)] sm:w-[85%] md:w-[40%] md:h-[30%] z-30"
+          className="absolute top-[21%] sm:top-[18%] md:top-[21%] left-5 sm:left-8 md:left-[13.5%] w-[calc(100%-40px)] sm:w-[85%] md:w-[40%] md:h-[30%] z-30"
         >
           <HeroHeadline />
         </motion.div>
@@ -104,7 +104,7 @@ export default function Hero({ startAnimation = true }: HeroProps) {
         <motion.div
           variants={heroItemVariants}
           style={{ y: yHeadline, x: headlineParallaxX, translateY: headlineParallaxY }}
-          className="absolute top-[43%] sm:top-[46%] md:top-[53%] left-5 sm:left-8 md:left-[13.5%] w-auto min-w-[240px] max-w-[280px] md:w-[27%] md:h-[7%] z-30"
+          className="absolute top-[calc(21%+116px)] sm:top-[46%] md:top-[53%] left-5 sm:left-8 md:left-[13.5%] w-auto min-w-[240px] max-w-[280px] md:w-[27%] md:h-[7%] z-30"
         >
           <HeroCTA />
         </motion.div>

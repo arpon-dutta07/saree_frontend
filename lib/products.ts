@@ -12,6 +12,7 @@ export interface Product {
   price: number; // INR, taxes included
   craft: string;
   colour: string; // swatch colour
+  shade: string; // colour words for search ("green" finds sage and pista too)
 }
 
 export const COLLECTION_LABELS: Record<Collection, string> = {
@@ -32,6 +33,7 @@ export const PRODUCTS: Product[] = [
     price: 46500,
     craft: "Pure Mulberry Silk · 24k Gold Zari",
     colour: "#D91656",
+    shade: "pink magenta",
   },
   {
     id: "coral-orange",
@@ -43,6 +45,7 @@ export const PRODUCTS: Product[] = [
     price: 34000,
     craft: "Fine Chanderi Cotton · Temple Border",
     colour: "#F2775E",
+    shade: "orange peach",
   },
   {
     id: "lavender",
@@ -54,6 +57,7 @@ export const PRODUCTS: Product[] = [
     price: 38500,
     craft: "Artisanal French Linen · Floral Resham",
     colour: "#B9A2E0",
+    shade: "purple lilac",
   },
   {
     id: "sunshine-yellow",
@@ -65,6 +69,7 @@ export const PRODUCTS: Product[] = [
     price: 52000,
     craft: "Tissue Organza Silk · Hand Embroidered",
     colour: "#F5D04A",
+    shade: "yellow",
   },
 
   // Heritage
@@ -78,6 +83,7 @@ export const PRODUCTS: Product[] = [
     price: 68000,
     craft: "Kadhwa Weave · Pure Silver & Gold Zari",
     colour: "#0F5B3A",
+    shade: "green",
   },
   {
     id: "royal-indigo",
@@ -89,6 +95,7 @@ export const PRODUCTS: Product[] = [
     price: 74500,
     craft: "Korvai Technique · Heavy Silk Brocade",
     colour: "#1B2A5C",
+    shade: "blue navy",
   },
   {
     id: "blush-rose",
@@ -100,6 +107,7 @@ export const PRODUCTS: Product[] = [
     price: 62000,
     craft: "Real Zari Thread · Heritage Motifs",
     colour: "#F2A7B5",
+    shade: "pink",
   },
   {
     id: "azure-blue",
@@ -111,6 +119,7 @@ export const PRODUCTS: Product[] = [
     price: 59000,
     craft: "Tissue Brocade · Royal Mughal Buttas",
     colour: "#8EC3EB",
+    shade: "blue sky",
   },
 
   // Atelier Edit (the rest of the drapes in the corridor)
@@ -124,6 +133,7 @@ export const PRODUCTS: Product[] = [
     price: 82000,
     craft: "Hand Zardozi on Pure Silk · Floral Pallu",
     colour: "#231A1E",
+    shade: "black",
   },
   {
     id: "peony-pink",
@@ -135,6 +145,7 @@ export const PRODUCTS: Product[] = [
     price: 41000,
     craft: "Pure Organza · Hand-Painted Peonies",
     colour: "#F4A6C0",
+    shade: "pink",
   },
   {
     id: "sage-garden",
@@ -146,6 +157,7 @@ export const PRODUCTS: Product[] = [
     price: 44500,
     craft: "Tussar Silk · Rose Resham Work",
     colour: "#9CAF88",
+    shade: "green",
   },
   {
     id: "marigold-gold",
@@ -157,6 +169,7 @@ export const PRODUCTS: Product[] = [
     price: 39000,
     craft: "Organza · Marigold Thread Work",
     colour: "#F2B632",
+    shade: "yellow gold",
   },
   {
     id: "lilac-courtyard",
@@ -168,6 +181,7 @@ export const PRODUCTS: Product[] = [
     price: 36500,
     craft: "Pure Georgette · Floral Resham",
     colour: "#C3A6D8",
+    shade: "purple lilac",
   },
   {
     id: "pista-bloom",
@@ -179,6 +193,7 @@ export const PRODUCTS: Product[] = [
     price: 33000,
     craft: "Dhakai Jamdani · Woven Floral Buttis",
     colour: "#C5D6A0",
+    shade: "green",
   },
 ];
 

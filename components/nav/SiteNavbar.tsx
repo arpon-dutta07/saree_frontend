@@ -78,7 +78,7 @@ export default function SiteNavbar({ show }: { show: boolean }) {
           {/* Seal + links, centred */}
           <div className="flex items-center gap-2.5 md:absolute md:left-1/2 md:-translate-x-1/2 md:gap-[1.6vw] h-full">
             <a href="#top" className="flex items-center gap-2.5 group focus:outline-none" aria-label="Aarohi, back to top">
-              <span className="block shrink-0 w-10 h-10 md:w-[clamp(40px,3.8vw,56px)] md:h-[clamp(40px,3.8vw,56px)] rounded-full bg-[#4A0E17] p-[18%] shadow-lg border border-[#D4AF37]/40 transition-transform duration-300 group-hover:scale-105">
+              <span className="block shrink-0 w-10 h-10 md:w-[clamp(40px,3.8vw,56px)] md:h-[clamp(40px,3.8vw,56px)] rounded-full bg-[#4A0E17] p-2 md:p-[clamp(7px,0.68vw,10px)] shadow-lg border border-[#D4AF37]/40 transition-transform duration-300 group-hover:scale-105">
                 <span className="relative block w-full h-full">
                   <Image src="/brand/aarohi-lotus.png" alt="" fill sizes="56px" className="object-contain" priority />
                 </span>

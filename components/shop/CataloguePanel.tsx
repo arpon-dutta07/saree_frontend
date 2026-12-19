@@ -38,7 +38,7 @@ export default function CataloguePanel() {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     return PRODUCTS.filter((p) => {
       if (filter !== "all" && p.collection !== filter) return false;
-      const haystack = [p.name, p.subtitle, p.category, p.craft, COLLECTION_LABELS[p.collection]]
+      const haystack = [p.name, p.subtitle, p.category, p.craft, p.shade, COLLECTION_LABELS[p.collection]]
         .join(" ")
         .toLowerCase();
       return words.every((w) => haystack.includes(w));
@@ -74,7 +74,7 @@ export default function CataloguePanel() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by colour, weave or craft"
                 aria-label="Search sarees"
-                className="flex-1 min-w-0 bg-transparent font-serif text-[clamp(20px,2.4vw,32px)] placeholder-[#FAF6F0]/35 focus:outline-none"
+                className="flex-1 min-w-0 bg-transparent [&::-webkit-search-cancel-button]:appearance-none font-serif text-[clamp(20px,2.4vw,32px)] placeholder-[#FAF6F0]/35 focus:outline-none"
               />
               <button
                 type="button"
@@ -145,12 +145,12 @@ export default function CataloguePanel() {
                       </span>
                       <span className="font-serif text-xl leading-tight">{p.name}</span>
                       <span className="font-sans text-[11.5px] text-[#FAF6F0]/60 leading-snug mt-0.5">{p.craft}</span>
-                      <div className="mt-2 flex items-center justify-between gap-2">
+                      <div className="mt-2 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <span className="font-serif text-lg font-semibold text-[#F5E8BE]">{formatPrice(p.price)}</span>
                         <button
                           type="button"
                           onClick={() => add(p.id)}
-                          className="px-3.5 py-1.5 rounded-full border border-[#D4AF37]/60 font-sans text-[9.5px] font-semibold tracking-[0.18em] uppercase hover:bg-[#D4AF37] hover:text-[#140306] transition-colors cursor-pointer"
+                          className="whitespace-nowrap px-3.5 py-1.5 rounded-full border border-[#D4AF37]/60 font-sans text-[9.5px] font-semibold tracking-[0.18em] uppercase hover:bg-[#D4AF37] hover:text-[#140306] transition-colors cursor-pointer"
                         >
                           {inBag(p.id) ? "Add another" : "Add to bag"}
                         </button>

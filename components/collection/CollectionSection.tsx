@@ -159,7 +159,11 @@ export default function CollectionSection({
     const row = cardsRef.current;
     const card = row?.children[next] as HTMLElement | undefined;
     if (row && card && row.scrollWidth > row.clientWidth) {
-      row.scrollTo({ left: card.offsetLeft - (row.clientWidth - card.clientWidth) / 2, behavior: "smooth" });
+      const offset = card.getBoundingClientRect().left - row.getBoundingClientRect().left;
+      row.scrollTo({
+        left: row.scrollLeft + offset - (row.clientWidth - card.clientWidth) / 2,
+        behavior: "smooth",
+      });
     }
   };
 

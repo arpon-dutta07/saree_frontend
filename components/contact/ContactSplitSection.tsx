@@ -151,7 +151,7 @@ export default function ContactSplitSection() {
               height: 100%;
               display: flex;
               align-items: center;
-              padding: clamp(92px, 13.5vh, 120px) clamp(24px, 3.5vw, 60px) clamp(75px, 11vh, 95px);
+              padding: clamp(132px, 19vh, 168px) clamp(24px, 3.5vw, 60px) clamp(75px, 11vh, 95px);
             }
 
             /* ── Left Panel Reveal ──────────────────────────────────────── */
@@ -519,6 +519,8 @@ export default function ContactSplitSection() {
               }
 
               .va-panels {
+                top: 72px;
+                bottom: 34px;
                 grid-template-columns: 1fr;
                 grid-template-rows: 50% 50%;
               }
@@ -537,7 +539,7 @@ export default function ContactSplitSection() {
               }
 
               .va-center-line {
-                top: 50%;
+                top: calc(50% + 19px);
                 left: 0;
                 right: 0;
                 bottom: auto;
@@ -562,12 +564,21 @@ export default function ContactSplitSection() {
               }
 
               .va-title-left {
-                top: clamp(68px, 10.5vh, 88px);
+                top: 24px;
               }
 
               .va-card-area {
-                top: 50%;
+                top: calc(50% + 19px);
                 width: clamp(140px, 38vw, 185px);
+              }
+
+              /* The label lands on the lower photo here, so give it a backing */
+              .va-explore {
+                padding: 5px 12px;
+                white-space: nowrap;
+                border-radius: 999px;
+                background: rgba(251, 247, 240, 0.94);
+                box-shadow: 0 4px 14px rgba(30, 4, 9, 0.12);
               }
 
               .va-bottom-left {

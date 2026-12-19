@@ -247,8 +247,12 @@ export default function SilkWeave() {
     const bake = () => {
       const tw = TEX_W;
       const th = Math.max(2, Math.round((tw * H) / W));
+      // A GPU texture keeps its first size, so after a resize or a phone
+      // rotation it has to be re-made, or the woven text comes out squeezed.
+      const resized = texCanvas.width !== tw || texCanvas.height !== th;
       texCanvas.width = tw;
       texCanvas.height = th;
+      if (resized) texture.dispose();
       const ctx = texCtx;
       const pal = paletteRef.current;
 
